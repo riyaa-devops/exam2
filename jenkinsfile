@@ -1,0 +1,25 @@
+pipeline{
+    agent any
+    stages{
+        stage('repo url'){
+            step{
+                git https://github.com/riyaa-devops/exam2.git
+            }}
+
+        }
+        stage('build react app'){
+            step{
+                sh npm run dev
+            }
+        }
+        stage ('build docker image'){
+            step{
+                sh docker build -t React-App
+            }
+        }
+        stage('run docker image'){
+            step{
+                sh docker run -t React-App
+            }
+        }
+    }
